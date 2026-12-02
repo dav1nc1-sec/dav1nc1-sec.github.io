@@ -31,10 +31,35 @@ layout: default
   {% if writeups.size == 0 %}
   <p class="ol-status">No writeups published yet.</p>
   {% else %}
-  <div class="cards">
+  <div class="codex-tools" role="search">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input class="ol-input codex-search" id="codex-search" type="search" autocomplete="off"
+             placeholder="Search by room, technique or tag (e.g. jwt, privesc)" aria-label="Search writeups">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+    </div>
+    <label class="sort-wrap">
+      <span class="ol-label">Sort</span>
+      <select class="ol-input codex-sort" id="codex-sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="az">A – Z</option>
+        <option value="difficulty">Difficulty</option>
+      </select>
+    </label>
+  </div>
+  <div class="chip-row" id="codex-chips" aria-label="Filter by difficulty or tag"></div>
+  <p class="codex-count ol-dim" id="codex-count" aria-live="polite"></p>
+
+  <div class="cards" id="codex-cards">
     {% for w in writeups %}
     {% assign diff = w.difficulty | downcase %}
-    <div class="ol-glow-hover">
+    <div class="ol-glow-hover codex-item"
+         data-title="{{ w.title | escape }}"
+         data-date="{% if w.date %}{{ w.date | date: '%Y-%m-%d' }}{% endif %}"
+         data-difficulty="{{ diff }}"
+         data-tags="{{ w.tags | join: '|' | downcase | escape }}"
+         data-text="{{ w.title | append: ' ' | append: w.summary | append: ' ' | append: w.content | strip_html | normalize_whitespace | downcase | truncate: 6000 | escape }}">
       <a class="ol-cut ol-card writeup-card" href="{{ w.url | relative_url }}">
         <div class="card-top">
           <span class="ol-label">{{ w.platform | default: "TryHackMe" }}</span>
@@ -48,5 +73,7 @@ layout: default
     </div>
     {% endfor %}
   </div>
+  <p class="ol-status is-amber codex-empty" id="codex-empty" hidden>No writeups match that search.</p>
   {% endif %}
 </section>
+<script src="{{ '/assets/js/codex.js' | relative_url }}" defer></script>
