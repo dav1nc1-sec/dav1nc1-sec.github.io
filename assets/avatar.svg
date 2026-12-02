@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#12314A" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="#05080F"/>
+  <rect width="512" height="512" fill="url(#grid)"/>
+  <circle cx="256" cy="256" r="230" fill="url(#glow)"/>
+
+  <!-- proportion study: square with cut corners, circle, and the diagonals -->
+  <path d="M104 96H384L416 128V408L408 416H128L96 384V104Z" fill="none" stroke="#4C6A82" stroke-width="3"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#00E5FF" stroke-width="5" filter="url(#soft)"/>
+  <g stroke="#12314A" stroke-width="2">
+    <path d="M96 96L416 416M416 96L96 416"/>
+    <path d="M256 60V452M60 256H452"/>
+  </g>
+  <!-- tick marks on the circle, like a measuring dial -->
+  <g stroke="#00E5FF" stroke-width="3" opacity="0.8">
+    <path d="M256 70V86M256 426V442M70 256H86M426 256H442"/>
+  </g>
+
+  <!-- the prompt: >_ -->
+  <g filter="url(#soft)">
+    <path d="M182 196L246 256L182 316" fill="none" stroke="#00E5FF" stroke-width="26" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="262" y="296" width="82" height="24" fill="#00E5FF"/>
+  </g>
+</svg>

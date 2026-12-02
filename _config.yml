@@ -1,0 +1,40 @@
+title: dav1nc1
+tagline: Taking systems apart to see how they work.
+description: >-
+  The Codex: TryHackMe writeups from recon to root, why each step worked,
+  and how each weakness should be fixed.
+about: >-
+  I'm an offensive security learner working through TryHackMe. Like a notebook
+  full of machines taken apart, every room I finish goes into the Codex: the full
+  chain from recon to root, why each step worked, and how the weaknesses should be
+  fixed, because finding a bug is only half the job.
+thm_username: dav1nc1
+url: https://dav1nc1-sec.github.io
+
+# Markdown files dropped into writeups/ need no front matter: GitHub Pages
+# turns them into pages (optional-front-matter), takes the title from the
+# first "# Heading" (titles-from-headings) and gives them the writeup layout.
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+
+titles_from_headings:
+  strip_title: true
+
+defaults:
+  - scope:
+      path: "writeups"
+    values:
+      layout: writeup
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  auto_ids: true
+
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore

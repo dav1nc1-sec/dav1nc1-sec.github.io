@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.layout == "writeup" %}{{ page.title }} · {% endif %}{{ site.title }} · The Codex</title>
+  <meta name="description" content="{{ page.summary | default: site.description | strip }}">
+  <meta name="theme-color" content="#05080F">
+  <meta property="og:site_name" content="{{ site.title }} · The Codex">
+  <meta property="og:title" content="{% if page.layout == 'writeup' %}{{ page.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}">
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip }}">
+  <meta property="og:image" content="{{ '/assets/avatar.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/overload.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="ol">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">&gt;_</span>{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="{{ '/' | relative_url }}#writeups">Codex</a>
+        <a href="https://tryhackme.com/p/{{ site.thm_username }}" rel="noopener">TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot-inner">
+      <span class="ol-dim">{{ site.title }} · The Codex · {{ site.tagline }}</span>
+      <span class="ol-dim">All work done in authorised lab environments.</span>
+    </div>
+  </footer>
+</body>
+</html>

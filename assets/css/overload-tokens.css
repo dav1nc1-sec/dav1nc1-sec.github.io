@@ -1,0 +1,109 @@
+/* GENERATED from tokens.json by build.py - do not edit by hand. */
+:root {
+  --ol-background: #05080F; /* Page / screen background */
+  --ol-surface: #0A111C; /* Cards and panels */
+  --ol-surface-high: #111D2C; /* Raised elements: menus, icon tiles, snackbars */
+  --ol-surface-selected: #062230; /* Background of a selected card */
+  --ol-line: #12314A; /* Outlines, dividers, grid, empty bar segments */
+  --ol-accent: #00E5FF; /* The one accent: main actions, active state, 'ready' */
+  --ol-on-accent: #03131A; /* Text and icons on an accent fill */
+  --ol-text: #FFFFFF; /* Titles and primary text */
+  --ol-text-body: #CFE6F5; /* Long-form reading text */
+  --ol-muted: #7FA3BD; /* Secondary text */
+  --ol-dim: #4C6A82; /* Hints, inactive icons, column labels */
+  --ol-amber: #FFB020; /* Status: partly there / caution; also favorites */
+  --ol-magenta: #FF2E88; /* Status: needs rest / danger / negative */
+  --ol-gold: #7DF9FF; /* Highlight tint of the accent */
+  --ol-series1: #00E5FF; /* Series colour 1 (cyan): tells items apart in charts, e.g. one ring per project */
+  --ol-series2: #A07CFF; /* Series colour 2 (violet) */
+  --ol-series3: #B6FF3B; /* Series colour 3 (lime) */
+  --ol-series4: #FF8A3D; /* Series colour 4 (orange) */
+  --ol-series5: #FF5CC8; /* Series colour 5 (pink) */
+  --ol-series6: #4C8DFF; /* Series colour 6 (blue) */
+  --ol-background-rgb: 5 8 15;
+  --ol-surface-rgb: 10 17 28;
+  --ol-surface-high-rgb: 17 29 44;
+  --ol-surface-selected-rgb: 6 34 48;
+  --ol-line-rgb: 18 49 74;
+  --ol-accent-rgb: 0 229 255;
+  --ol-on-accent-rgb: 3 19 26;
+  --ol-text-rgb: 255 255 255;
+  --ol-text-body-rgb: 207 230 245;
+  --ol-muted-rgb: 127 163 189;
+  --ol-dim-rgb: 76 106 130;
+  --ol-amber-rgb: 255 176 32;
+  --ol-magenta-rgb: 255 46 136;
+  --ol-gold-rgb: 125 249 255;
+  --ol-series1-rgb: 0 229 255;
+  --ol-series2-rgb: 160 124 255;
+  --ol-series3-rgb: 182 255 59;
+  --ol-series4-rgb: 255 138 61;
+  --ol-series5-rgb: 255 92 200;
+  --ol-series6-rgb: 76 141 255;
+  --ol-font-display: 'Chakra Petch', system-ui, sans-serif;
+  --ol-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ol-screen-title-size: 28px;
+  --ol-screen-title-weight: 700;
+  --ol-screen-title-spacing: 0.2px;
+  --ol-section-title-size: 19px;
+  --ol-section-title-weight: 700;
+  --ol-section-title-spacing: 0.4px;
+  --ol-label-size: 11px;
+  --ol-label-weight: 600;
+  --ol-label-spacing: 2px;
+  --ol-button-size: 15px;
+  --ol-button-weight: 700;
+  --ol-button-spacing: 2.5px;
+  --ol-body-size: 15px;
+  --ol-body-weight: 400;
+  --ol-body-spacing: 0px;
+  --ol-body-small-size: 13px;
+  --ol-body-small-weight: 400;
+  --ol-body-small-spacing: 0px;
+  --ol-button-compact-size: 13px;
+  --ol-button-compact-weight: 700;
+  --ol-button-compact-spacing: 1.8px;
+  --ol-number-display-size: 56px;
+  --ol-number-display-weight: 600;
+  --ol-number-display-spacing: 0px;
+  --ol-cut: 12px;
+  --ol-cut-small: 8px;
+  --ol-radius: 2px;
+  --ol-border: 1px;
+  --ol-space-xs: 4px;
+  --ol-space-sm: 8px;
+  --ol-space-md: 14px;
+  --ol-space-lg: 20px;
+  --ol-space-xl: 28px;
+  --ol-glow-blur: 18px;
+  --ol-glow-opacity: 0.35;
+  --ol-tint-opacity: 0.15;
+  --ol-glass-opacity: 0.85;
+  --ol-glow: 0 0 var(--ol-glow-blur) rgb(var(--ol-accent-rgb) / var(--ol-glow-opacity));
+  --ol-glass: rgb(var(--ol-surface-rgb) / var(--ol-glass-opacity));
+}
+
+@media print {
+  :root {
+    --ol-background: #FFFFFF;
+    --ol-background-rgb: 255 255 255;
+    --ol-surface: #FFFFFF;
+    --ol-surface-rgb: 255 255 255;
+    --ol-line: #9DB3C4;
+    --ol-line-rgb: 157 179 196;
+    --ol-accent: #007C8C;
+    --ol-accent-rgb: 0 124 140;
+    --ol-text: #05080F;
+    --ol-text-rgb: 5 8 15;
+    --ol-text-body: #1C2B38;
+    --ol-text-body-rgb: 28 43 56;
+    --ol-muted: #4C6A82;
+    --ol-muted-rgb: 76 106 130;
+    --ol-dim: #7FA3BD;
+    --ol-dim-rgb: 127 163 189;
+    --ol-surface-high: #FFFFFF;
+    --ol-surface-selected: #FFFFFF;
+    --ol-on-accent: #FFFFFF;
+    --ol-glow: none;
+  }
+}

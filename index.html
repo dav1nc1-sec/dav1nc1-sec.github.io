@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{% assign writeups = site.pages | where_exp: "p", "p.path contains 'writeups/'" | sort: "date", "first" | reverse %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+    <span class="ol-label ol-tag">The Codex · TryHackMe writeups</span>
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+    <p class="hero-lede">{{ site.about }}</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="ol-num stat-value">{{ writeups.size }}</span><span class="ol-label">Writeups</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="ol-cut ol-button" href="#writeups">Read the writeups</a>
+      <a class="ol-cut ol-button is-outline" href="https://tryhackme.com/p/{{ site.thm_username }}" rel="noopener">TryHackMe profile</a>
+    </div>
+    </div>
+    <img class="hero-avatar" src="{{ '/assets/avatar.svg' | relative_url }}" width="320" height="320" alt="">
+  </div>
+</section>
+
+<section class="wrap" id="writeups">
+  <div class="section-head">
+    <span class="ol-label ol-tag">Entries</span>
+    <h2 class="ol-section">The Codex</h2>
+    <div class="ol-segbar"></div>
+  </div>
+
+  {% if writeups.size == 0 %}
+  <p class="ol-status">No writeups published yet.</p>
+  {% else %}
+  <div class="cards">
+    {% for w in writeups %}
+    {% assign diff = w.difficulty | downcase %}
+    <div class="ol-glow-hover">
+      <a class="ol-cut ol-card writeup-card" href="{{ w.url | relative_url }}">
+        <div class="card-top">
+          <span class="ol-label">{{ w.platform | default: "TryHackMe" }}</span>
+          {% if w.difficulty %}<span class="ol-cut ol-badge{% if diff == 'medium' %} is-amber{% elsif diff == 'hard' or diff == 'insane' %} is-magenta{% endif %}">{{ w.difficulty }}</span>{% endif %}
+        </div>
+        <h3 class="card-title">{{ w.title }}</h3>
+        {% if w.summary %}<p class="card-summary">{{ w.summary }}</p>{% endif %}
+        {% if w.tags %}<div class="tags">{% for t in w.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+        <span class="card-read">Read writeup <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

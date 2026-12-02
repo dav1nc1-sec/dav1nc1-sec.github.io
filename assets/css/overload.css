@@ -1,0 +1,207 @@
+/* Overload for the web. Link this one file; it pulls in the tokens.
+ *
+ *   <link rel="stylesheet" href="overload.css">
+ *
+ * Colours and sizes live in overload-tokens.css (generated from tokens.json).
+ * Everything here is a ready-made piece built from those tokens. */
+@import url('overload-tokens.css');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+body.ol,
+.ol {
+  background: var(--ol-background);
+  color: var(--ol-text);
+  font-family: var(--ol-font-display);
+  font-size: var(--ol-body-size);
+}
+
+/* ---- Text ---------------------------------------------------------------- */
+.ol-title {
+  font-size: var(--ol-screen-title-size);
+  font-weight: var(--ol-screen-title-weight);
+  letter-spacing: var(--ol-screen-title-spacing);
+  margin: 0;
+}
+.ol-section {
+  font-size: var(--ol-section-title-size);
+  font-weight: var(--ol-section-title-weight);
+  letter-spacing: var(--ol-section-title-spacing);
+  margin: 0;
+}
+/* Small uppercase accent label. Add .ol-tag for the "// " prefix. */
+.ol-label {
+  color: var(--ol-accent);
+  font-size: var(--ol-label-size);
+  font-weight: var(--ol-label-weight);
+  letter-spacing: var(--ol-label-spacing);
+  text-transform: uppercase;
+}
+.ol-tag::before { content: '// '; }
+.ol-muted { color: var(--ol-muted); }
+.ol-dim { color: var(--ol-dim); }
+.ol-body { color: var(--ol-text-body); line-height: 1.5; }
+/* Every number is monospace. */
+.ol-num { font-family: var(--ol-font-mono); font-weight: 600; }
+
+/* ---- Cut-corner shape ------------------------------------------------------
+ * A clipped element cannot show a normal border, so the outline is the
+ * element's own background and ::before paints the fill 1px inside it. */
+.ol-cut {
+  --_cut: var(--ol-cut);
+  --_edge: var(--ol-line);
+  --_fill: var(--ol-surface);
+  position: relative;
+  isolation: isolate;
+  background: var(--_edge);
+  clip-path: polygon(0 0, calc(100% - var(--_cut)) 0, 100% var(--_cut), 100% 100%, var(--_cut) 100%, 0 calc(100% - var(--_cut)));
+}
+.ol-cut::before {
+  content: '';
+  position: absolute;
+  inset: var(--ol-border);
+  z-index: -1;
+  background: var(--_fill);
+  clip-path: inherit;
+}
+
+.ol-card { padding: var(--ol-space-md) 16px; }
+.ol-card.is-selected { --_edge: var(--ol-accent); --_fill: var(--ol-surface-selected); }
+/* The glow has to sit on a wrapper: clip-path would cut it off. */
+.ol-glow { filter: drop-shadow(0 0 calc(var(--ol-glow-blur) / 2) rgb(var(--ol-accent-rgb) / var(--ol-glow-opacity))); }
+/* For elements that are not cut (no clip-path), a plain box-shadow works. */
+.ol-glow-box { box-shadow: var(--ol-glow); }
+
+/* ---- Buttons ------------------------------------------------------------- */
+.ol-button {
+  --_fill: var(--ol-accent);
+  --_edge: var(--ol-accent);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ol-space-sm);
+  min-height: 52px;
+  padding: 0 28px;
+  text-decoration: none; /* also works on <a> */
+  box-sizing: border-box;
+  color: var(--ol-on-accent);
+  font: inherit;
+  font-size: var(--ol-button-size);
+  font-weight: var(--ol-button-weight);
+  letter-spacing: var(--ol-button-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ol-button.is-outline { --_fill: var(--ol-background); color: var(--ol-accent); }
+.ol-button:hover { --_fill: var(--ol-gold); --_edge: var(--ol-gold); }
+.ol-button.is-outline:hover { --_fill: var(--ol-surface-selected); --_edge: var(--ol-accent); }
+.ol-button:focus-visible { outline: 2px solid var(--ol-text); outline-offset: 3px; }
+/* Disabled: no accent, dim text. Works with the disabled attribute or .is-disabled on links. */
+.ol-button:disabled,
+.ol-button.is-disabled,
+.ol-button:disabled:hover,
+.ol-button.is-disabled:hover { --_fill: var(--ol-surface-high); --_edge: var(--ol-line); color: var(--ol-dim); cursor: not-allowed; }
+/* Compact size for dense places such as narrow sidebars and toolbars. */
+.ol-button.is-compact {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: var(--ol-button-compact-size);
+  letter-spacing: var(--ol-button-compact-spacing);
+}
+.ol-button.is-block { display: flex; width: 100%; }
+/* Destructive action: magenta outline. */
+.ol-button.is-danger { --_fill: var(--ol-background); --_edge: var(--ol-magenta); color: var(--ol-magenta); }
+.ol-button.is-danger:hover { --_fill: color-mix(in srgb, var(--ol-magenta) calc(var(--ol-tint-opacity) * 100%), var(--ol-background)); --_edge: var(--ol-magenta); }
+
+.ol-chip {
+  --_cut: var(--ol-cut-small);
+  border: 0;
+  padding: 8px 14px;
+  color: var(--ol-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ol-chip.is-selected { --_fill: var(--ol-accent); --_edge: var(--ol-accent); color: var(--ol-on-accent); }
+.ol-chip.is-small { padding: 4px 10px; font-size: var(--ol-body-small-size); }
+
+/* Read-only tag for a value, such as "SCORE 12" or a tech name in a list.
+ * <span class="ol-cut ol-badge">NEW</span>; add .is-amber / .is-magenta. */
+.ol-badge {
+  --_cut: var(--ol-cut-small);
+  --_edge: var(--ol-accent);
+  --_fill: color-mix(in srgb, var(--ol-accent) calc(var(--ol-tint-opacity) * 100%), var(--ol-background)); /* opaque: a see-through fill would show the outline colour */
+  display: inline-block;
+  padding: 3px 10px;
+  color: var(--ol-accent);
+  font-size: var(--ol-label-size);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.ol-badge.is-amber { --_edge: var(--ol-amber); --_fill: color-mix(in srgb, var(--ol-amber) calc(var(--ol-tint-opacity) * 100%), var(--ol-background)); color: var(--ol-amber); }
+.ol-badge.is-magenta { --_edge: var(--ol-magenta); --_fill: color-mix(in srgb, var(--ol-magenta) calc(var(--ol-tint-opacity) * 100%), var(--ol-background)); color: var(--ol-magenta); }
+
+/* ---- Segment bar ----------------------------------------------------------
+ * <div class="ol-segbar" style="--value: 0.7"></div>
+ * Add .is-amber or .is-magenta for the status colours. */
+.ol-segbar {
+  --value: 0;
+  --_color: var(--ol-accent);
+  --_seg: calc(100% / 24);
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--_seg) - 2px), var(--ol-background) calc(var(--_seg) - 2px) var(--_seg)),
+    linear-gradient(90deg, var(--_color) calc(var(--value) * 100%), var(--ol-line) 0);
+}
+.ol-segbar.is-amber { --_color: var(--ol-amber); }
+.ol-segbar.is-magenta { --_color: var(--ol-magenta); }
+
+/* ---- Inputs -------------------------------------------------------------- */
+.ol-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: var(--ol-surface);
+  border: var(--ol-border) solid var(--ol-line);
+  border-radius: var(--ol-radius);
+  color: var(--ol-text);
+  font: inherit;
+}
+.ol-input::placeholder { color: var(--ol-dim); }
+.ol-input:focus { outline: none; border-color: var(--ol-accent); }
+
+/* ---- Inline code --------------------------------------------------------- */
+.ol-code {
+  padding: 1px 6px;
+  background: var(--ol-surface-high);
+  border-radius: var(--ol-radius);
+  color: var(--ol-accent);
+  font-family: var(--ol-font-mono);
+  font-size: 0.9em;
+}
+
+/* ---- See-through panel ---------------------------------------------------
+ * For panels over a busy background (particles, images). Use it with a
+ * square border, not .ol-cut: a cut element's outline would show through. */
+.ol-glass { background: var(--ol-glass); backdrop-filter: blur(6px); border: var(--ol-border) solid var(--ol-line); border-radius: var(--ol-radius); }
+
+/* ---- Status strip -------------------------------------------------------- */
+.ol-status {
+  --_color: var(--ol-accent);
+  padding: 10px 12px;
+  border-left: 3px solid var(--_color);
+  background: rgb(var(--ol-accent-rgb) / var(--ol-tint-opacity));
+  color: var(--ol-text);
+  font-size: var(--ol-body-small-size);
+}
+.ol-status.is-amber { --_color: var(--ol-amber); background: rgb(var(--ol-amber-rgb) / var(--ol-tint-opacity)); }
+.ol-status.is-magenta { --_color: var(--ol-magenta); background: rgb(var(--ol-magenta-rgb) / var(--ol-tint-opacity)); }
+
+/* ---- Printing ------------------------------------------------------------
+ * overload-tokens.css switches the colours to a light palette for paper. */
+@media print {
+  body.ol, .ol { background: #fff; }
+  .ol-glow { filter: none; }
+  .ol-button { --_fill: transparent; color: var(--ol-accent); }
+}
